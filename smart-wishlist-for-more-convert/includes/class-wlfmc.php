@@ -4,7 +4,7 @@
  *
  * @author MoreConvert
  * @package Smart Wishlist For More Convert
- * @version 2.0.5
+ * @version 2.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -27,14 +27,14 @@ if ( ! class_exists( 'WLFMC' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '2.0.5';
+		public $version = '2.0.6';
 
 		/**
 		 * Plugin database version
 		 *
 		 * @var string
 		 */
-		public $db_version = '1.3.4';
+		public $db_version = '1.3.5';
 
 		/**
 		 * Store class WLFMC_Install.

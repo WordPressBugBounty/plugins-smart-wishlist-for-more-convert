@@ -4,7 +4,7 @@
  *
  * @author MoreConvert
  * @package Smart Wishlist For More Convert
- * @version 1.9.9
+ * @version 2.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -123,6 +123,7 @@ if ( ! class_exists( 'WLFMC_Gutenberg' ) ) {
 		 * returns the rendered shortcode output.
 		 *
 		 * @since 1.9.9
+		 * @version 2.0.6
 		 *
 		 * @param array   $attributes     Block attributes, including 'is_single' (boolean).
 		 * @param string  $type           The type of list (e.g., 'wishlist', 'multi-list', 'waitlist').
@@ -146,7 +147,7 @@ if ( ! class_exists( 'WLFMC_Gutenberg' ) ) {
 
 			$atts_str = ' position="shortcode" is_single="' . ( $attributes['is_single'] ? 'true' : '' ) . '"';
 
-			return do_shortcode( '[' . $shortcode_name . $atts_str . ']' );
+			return wlfmc_normalize_html_whitespace( do_shortcode( '[' . $shortcode_name . $atts_str . ']' ) );
 		}
 
 		/**

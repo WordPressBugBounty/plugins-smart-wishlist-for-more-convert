@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the MoreConvert Wishlist for WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: smart-wishlist-for-more-convert 2.0.5\n"
+"Project-Id-Version: smart-wishlist-for-more-convert 2.0.6\n"
 "Report-Msgid-Bugs-To: https://moreconvert.com/support/#support-form\n"
 "Last-Translator: MoreConvert\n"
 "Language-Team: MoreConvert\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-21T12:01:40+00:00\n"
+"POT-Creation-Date: 2026-12-07T04:20:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wc-wlfmc-wishlist\n"
@@ -845,13 +845,13 @@ msgstr ""
 
 #: includes/class-wlfmc-admin.php:787
 #: includes/marketing-toolkits/email-automation/class-wlfmc-automation-admin.php:286
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:582
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:585
 msgid "From \"name\""
 msgstr ""
 
 #: includes/class-wlfmc-admin.php:792
 #: includes/marketing-toolkits/email-automation/class-wlfmc-automation-admin.php:291
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:583
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:586
 msgid "From \"Email address\""
 msgstr ""
 
@@ -1029,7 +1029,7 @@ msgid "Image Shape"
 msgstr ""
 
 #: includes/class-wlfmc-admin.php:933
-#: includes/class-wlfmc-install.php:871
+#: includes/class-wlfmc-install.php:876
 #: includes/elementor/widgets/class-wlfmc-elementor-add-to-wishlist.php:784
 #: includes/marketing-toolkits/email-automation/class-wlfmc-automation-admin.php:587
 msgid "Default"
@@ -1340,7 +1340,7 @@ msgstr ""
 #: includes/class-wlfmc-admin.php:4844
 #: includes/class-wlfmc-ajax-handler.php:824
 #: includes/class-wlfmc-frontend.php:196
-#: includes/class-wlfmc-install.php:1685
+#: includes/class-wlfmc-install.php:1709
 #: includes/integrations/jet-woo-builder.php:65
 #: includes/integrations/neve/components/class-wishlist-counter.php:82
 #: includes/marketing-toolkits/analytics/class-wlfmc-analytics-admin-demo.php:1925
@@ -1369,7 +1369,7 @@ msgstr ""
 #: includes/class-wlfmc-admin.php:3864
 #: includes/class-wlfmc-admin.php:3965
 #: includes/class-wlfmc-admin.php:3968
-#: includes/class-wlfmc-install.php:784
+#: includes/class-wlfmc-install.php:789
 #: includes/class-wlfmc-shortcode.php:546
 #: includes/elementor/widgets/class-wlfmc-elementor-add-to-wishlist.php:303
 #: includes/elementor/widgets/class-wlfmc-elementor-add-to-wishlist.php:304
@@ -2850,7 +2850,7 @@ msgstr ""
 #: includes/class-wlfmc-admin.php:3852
 #: includes/class-wlfmc-admin.php:3855
 #: includes/class-wlfmc-admin.php:5639
-#: includes/class-wlfmc-install.php:783
+#: includes/class-wlfmc-install.php:788
 #: includes/elementor/widgets/class-wlfmc-elementor-add-to-wishlist.php:52
 #: includes/elementor/widgets/class-wlfmc-elementor-add-to-wishlist.php:292
 #: includes/elementor/widgets/class-wlfmc-elementor-add-to-wishlist.php:293
@@ -2870,7 +2870,7 @@ msgstr ""
 
 #: includes/class-wlfmc-admin.php:3876
 #: includes/class-wlfmc-admin.php:3879
-#: includes/class-wlfmc-install.php:785
+#: includes/class-wlfmc-install.php:790
 #: includes/elementor/widgets/class-wlfmc-elementor-add-to-wishlist.php:314
 #: includes/elementor/widgets/class-wlfmc-elementor-add-to-wishlist.php:315
 msgid "Remove From Wishlist"
@@ -3723,7 +3723,7 @@ msgid "Wishlist Customer table updated."
 msgstr ""
 
 #: includes/class-wlfmc-ajax-handler.php:822
-#: includes/class-wlfmc-install.php:1683
+#: includes/class-wlfmc-install.php:1707
 msgctxt "page_slug"
 msgid "wishlist"
 msgstr ""
@@ -3896,7 +3896,7 @@ msgid "Your lists may not persist in this browsing mode."
 msgstr ""
 
 #. translators: 1 error message
-#: includes/class-wlfmc-install.php:1360
+#: includes/class-wlfmc-install.php:1365
 msgid "An error occurred after update to the version 1.6.3: %s"
 msgstr ""
 
@@ -4732,7 +4732,7 @@ msgstr ""
 
 #: includes/elementor/widgets/class-wlfmc-elementor-wishlist.php:1761
 #: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:92
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:517
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:518
 msgid "Active"
 msgstr ""
 
@@ -5772,15 +5772,15 @@ msgid "Multi-list 14 regular"
 msgstr ""
 
 #. translators: %1$s: product name , %2$: error notice .
-#: includes/functions.php:1850
+#: includes/functions.php:1896
 msgid "We couldn't add %1$s to the cart because: %2$s"
 msgstr ""
 
-#: includes/functions.php:1875
-#: includes/functions.php:1891
-#: includes/functions.php:1907
-#: includes/functions.php:1923
-#: includes/functions.php:1939
+#: includes/functions.php:1921
+#: includes/functions.php:1937
+#: includes/functions.php:1953
+#: includes/functions.php:1969
+#: includes/functions.php:1985
 msgid ""
 "{site_name}\n"
 "{site_description}\n"
@@ -5788,11 +5788,11 @@ msgid ""
 "<a href=\"{unsubscribe_url}\">Unsubscribe here</a>"
 msgstr ""
 
-#: includes/functions.php:1963
+#: includes/functions.php:2009
 msgid "{product_name} - A Deal You Can't Miss!"
 msgstr ""
 
-#: includes/functions.php:1965
+#: includes/functions.php:2011
 msgid ""
 "Hey {user_first_name},\n"
 "\n"
@@ -5812,11 +5812,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:1986
+#: includes/functions.php:2032
 msgid "Exclusive Offer: {product_name} is Waiting for You!"
 msgstr ""
 
-#: includes/functions.php:1988
+#: includes/functions.php:2034
 msgid ""
 "Hello {user_first_name},\n"
 "\n"
@@ -5838,11 +5838,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2011
+#: includes/functions.php:2057
 msgid "Hurry! Last Chance to Grab {product_name} on Sale"
 msgstr ""
 
-#: includes/functions.php:2013
+#: includes/functions.php:2059
 msgid ""
 "Hey {user_first_name},\n"
 "\n"
@@ -5864,11 +5864,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2036
+#: includes/functions.php:2082
 msgid "Don't Regret It! {product_name} Sale Ending Soon"
 msgstr ""
 
-#: includes/functions.php:2038
+#: includes/functions.php:2084
 msgid ""
 "Hello {user_first_name},\n"
 "\n"
@@ -5890,11 +5890,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2061
+#: includes/functions.php:2107
 msgid "{product_name} Sale Ends Today"
 msgstr ""
 
-#: includes/functions.php:2063
+#: includes/functions.php:2109
 msgid ""
 "Hey {user_first_name},\n"
 "\n"
@@ -5916,12 +5916,12 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2088
-#: includes/functions.php:2169
+#: includes/functions.php:2134
+#: includes/functions.php:2215
 msgid "Exciting News! {product_name} is back in stock!"
 msgstr ""
 
-#: includes/functions.php:2090
+#: includes/functions.php:2136
 msgid ""
 "Hi {user_first_name},\n"
 "\n"
@@ -5938,11 +5938,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2108
+#: includes/functions.php:2154
 msgid "{user_first_name}, don't miss out on {product_name}!"
 msgstr ""
 
-#: includes/functions.php:2110
+#: includes/functions.php:2156
 msgid ""
 "Hi {user_first_name},\n"
 "\n"
@@ -5958,11 +5958,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2127
+#: includes/functions.php:2173
 msgid "Exclusive Offer: {product_name} + {coupon_amount} Off Just for You!"
 msgstr ""
 
-#: includes/functions.php:2129
+#: includes/functions.php:2175
 msgid ""
 "Hi {user_first_name},\n"
 "\n"
@@ -5980,11 +5980,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2148
+#: includes/functions.php:2194
 msgid "Grab {product_name} Before It's Gone Again!"
 msgstr ""
 
-#: includes/functions.php:2150
+#: includes/functions.php:2196
 msgid ""
 "Hi {user_first_name},\n"
 "\n"
@@ -6002,7 +6002,7 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2171
+#: includes/functions.php:2217
 msgid ""
 "Hi {user_first_name},\n"
 "\n"
@@ -6020,11 +6020,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2193
+#: includes/functions.php:2239
 msgid "Act Fast to Get Your {product_name}!"
 msgstr ""
 
-#: includes/functions.php:2195
+#: includes/functions.php:2241
 msgid ""
 "Dear {user_first_name},\n"
 "\n"
@@ -6041,11 +6041,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2213
+#: includes/functions.php:2259
 msgid "Last Few {product_name} Items Left!"
 msgstr ""
 
-#: includes/functions.php:2215
+#: includes/functions.php:2261
 msgid ""
 "Hey {user_first_name},\n"
 "\n"
@@ -6060,11 +6060,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2231
+#: includes/functions.php:2277
 msgid "Your {product_name} Awaits You!"
 msgstr ""
 
-#: includes/functions.php:2233
+#: includes/functions.php:2279
 msgid ""
 "Hello {user_first_name},\n"
 "\n"
@@ -6081,11 +6081,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2251
+#: includes/functions.php:2297
 msgid "Exclusive {product_name} Discount Inside!"
 msgstr ""
 
-#: includes/functions.php:2253
+#: includes/functions.php:2299
 msgid ""
 "Hello {user_first_name},\n"
 "\n"
@@ -6102,11 +6102,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2271
+#: includes/functions.php:2317
 msgid "Last Chance to Save on {product_name}!"
 msgstr ""
 
-#: includes/functions.php:2273
+#: includes/functions.php:2319
 msgid ""
 "Hi {user_first_name},\n"
 "\n"
@@ -6123,11 +6123,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2293
+#: includes/functions.php:2339
 msgid "Exciting News About {product_name}"
 msgstr ""
 
-#: includes/functions.php:2295
+#: includes/functions.php:2341
 msgid ""
 "Hey there, {user_first_name}!\n"
 "\n"
@@ -6147,11 +6147,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2316
+#: includes/functions.php:2362
 msgid "Last Chance: Grab {product_name} Before It's Gone!"
 msgstr ""
 
-#: includes/functions.php:2318
+#: includes/functions.php:2364
 msgid ""
 "Hi {user_first_name},\n"
 "\n"
@@ -6168,11 +6168,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2336
+#: includes/functions.php:2382
 msgid "{user_first_name}, See Why Others Love {product_name}!"
 msgstr ""
 
-#: includes/functions.php:2338
+#: includes/functions.php:2384
 msgid ""
 "Hey {user_first_name},\n"
 "\n"
@@ -6192,11 +6192,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2359
+#: includes/functions.php:2405
 msgid "Exclusive Offer: Save Extra on {product_name} Today!"
 msgstr ""
 
-#: includes/functions.php:2361
+#: includes/functions.php:2407
 msgid ""
 "Hello {user_first_name},\n"
 "\n"
@@ -6213,11 +6213,11 @@ msgid ""
 ""
 msgstr ""
 
-#: includes/functions.php:2379
+#: includes/functions.php:2425
 msgid "Last Chance! Don't Miss Out on {product_name} Savings!"
 msgstr ""
 
-#: includes/functions.php:2381
+#: includes/functions.php:2427
 msgid ""
 "Hi {user_first_name},\n"
 "\n"
@@ -6237,12 +6237,12 @@ msgid ""
 msgstr ""
 
 #. translators: %s is the type of list (e.g., Wishlist, Multi-list, Waitlist).
-#: includes/gutenberg/class-wlfmc-gutenberg.php:139
+#: includes/gutenberg/class-wlfmc-gutenberg.php:140
 #: src/backend/js/add-to-list-block.js:65
 msgid "The %s feature requires the Pro version of the plugin."
 msgstr ""
 
-#: includes/gutenberg/class-wlfmc-gutenberg.php:144
+#: includes/gutenberg/class-wlfmc-gutenberg.php:145
 msgid "Invalid button type"
 msgstr ""
 
@@ -6421,24 +6421,24 @@ msgstr ""
 msgid "Enable Dropdown for all counters"
 msgstr ""
 
-#: includes/integrations/pw-woocommerce-gift-cards.php:77
+#: includes/integrations/pw-woocommerce-gift-cards.php:78
 msgid "Define options"
 msgstr ""
 
-#: includes/integrations/pw-woocommerce-gift-cards.php:80
-#: includes/integrations/pw-woocommerce-gift-cards.php:84
+#: includes/integrations/pw-woocommerce-gift-cards.php:81
+#: includes/integrations/pw-woocommerce-gift-cards.php:85
 msgid "Select amount"
 msgstr ""
 
-#: includes/integrations/pw-woocommerce-gift-cards.php:121
+#: includes/integrations/pw-woocommerce-gift-cards.php:122
 msgid "\"to recipient\" is a required field."
 msgstr ""
 
-#: includes/integrations/pw-woocommerce-gift-cards.php:125
+#: includes/integrations/pw-woocommerce-gift-cards.php:126
 msgid "\"from\" is a required field."
 msgstr ""
 
-#: includes/integrations/pw-woocommerce-gift-cards.php:129
+#: includes/integrations/pw-woocommerce-gift-cards.php:130
 msgid "\"amount\" is a required field."
 msgstr ""
 
@@ -7932,7 +7932,7 @@ msgid "Guest count"
 msgstr ""
 
 #: includes/marketing-toolkits/analytics/demo-tables/class-wlfmc-analytics-products-table-demo.php:273
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:482
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:483
 msgid "Search by name"
 msgstr ""
 
@@ -7973,7 +7973,7 @@ msgid "General options"
 msgstr ""
 
 #: includes/marketing-toolkits/email-automation/class-wlfmc-automation-admin.php:277
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:581
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:584
 msgid "Automation name"
 msgstr ""
 
@@ -8379,49 +8379,49 @@ msgstr ""
 msgid "Problem on reset sending cycle, try again later"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:114
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:116
 msgid "You cannot access to send test mail"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:138
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:140
 msgid "Save the email settings first, then try again"
 msgstr ""
 
 #. translators: %s: email address
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:318
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:320
 msgid "Email sent to %s."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:325
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:327
 msgid "There was a problem sending the email."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:342
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:344
 msgid "You cannot access to preview template."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:491
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:493
 msgid "You cannot access to create new automation"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:555
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:558
 msgid "You cannot access to update automation"
 msgstr ""
 
 #. translators: %s: field name
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:590
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:593
 msgid "%s is a required field."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:606
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:609
 msgid "All changes are saved."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:608
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:611
 msgid "This automation not exists."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:627
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-ajax-handler.php:631
 msgid "You cannot access to preview this email."
 msgstr ""
 
@@ -8517,7 +8517,7 @@ msgid "Search for coupon, name and email"
 msgstr ""
 
 #: includes/marketing-toolkits/email-automation/class-wlfmc-automation-item-table.php:522
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:512
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:513
 msgid "All"
 msgstr ""
 
@@ -8526,7 +8526,7 @@ msgid "You Can't access to delete automation item."
 msgstr ""
 
 #: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:92
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:523
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:524
 msgid "Paused"
 msgstr ""
 
@@ -8542,27 +8542,27 @@ msgstr ""
 msgid "Are you sure you want to delete scheduled emails?"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:543
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:544
 msgid "Automation Removed."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:544
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:545
 msgid "You can't remove a sending automation."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:545
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:546
 msgid "All scheduled emails Removed."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:546
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:547
 msgid "Can't find any scheduled emails."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:547
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation-table.php:548
 msgid "You Can't access to Delete automation and recipients."
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:530
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:577
 msgctxt "Unnecessary translation"
 msgid ""
 "Hi {user_first_name},\n"
@@ -8581,7 +8581,7 @@ msgid ""
 "{site_name}"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:549
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:596
 msgctxt "Unnecessary translation"
 msgid ""
 "<p>Hi {user_first_name},</p>\n"
@@ -8600,7 +8600,7 @@ msgid ""
 "<p>{site_name}</p>"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:570
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:617
 msgctxt "Unnecessary translation"
 msgid ""
 "Hey {user_first_name},\n"
@@ -8618,7 +8618,7 @@ msgid ""
 "{site_name}"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:588
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:635
 msgctxt "Unnecessary translation"
 msgid ""
 "<p>Hey {user_first_name},</p>\n"
@@ -8636,7 +8636,7 @@ msgid ""
 "<p>{site_name}</p>"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:608
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:655
 msgctxt "Unnecessary translation"
 msgid ""
 "Don’t hesitate !\n"
@@ -8653,7 +8653,7 @@ msgid ""
 "{site_name}"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:625
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:672
 msgctxt "Unnecessary translation"
 msgid ""
 "<p>Don’t hesitate !</p>\n"
@@ -8670,7 +8670,7 @@ msgid ""
 "<p>{site_name}</p>"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:644
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:691
 msgctxt "Unnecessary translation"
 msgid ""
 "Time is running out!\n"
@@ -8688,7 +8688,7 @@ msgid ""
 "{site_name}"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:662
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:709
 msgctxt "Unnecessary translation"
 msgid ""
 "<p>Time is running out!</p>\n"
@@ -8706,7 +8706,7 @@ msgid ""
 "<p>{site_name}</p>"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:682
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:729
 msgctxt "Unnecessary translation"
 msgid ""
 "opportunities don't wait.\n"
@@ -8726,7 +8726,7 @@ msgid ""
 "{site_name}"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:702
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:749
 msgctxt "Unnecessary translation"
 msgid ""
 "<p>opportunities don't wait.</p>\n"
@@ -8745,7 +8745,7 @@ msgid ""
 "<p>{site_name}</p>"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:723
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:770
 msgctxt "Unnecessary translation"
 msgid ""
 "Hi {user_first_name}\n"
@@ -8756,7 +8756,7 @@ msgid ""
 "to get an amazing discount!"
 msgstr ""
 
-#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:734
+#: includes/marketing-toolkits/email-automation/class-wlfmc-automation.php:781
 msgctxt "Unnecessary translation"
 msgid ""
 "<p>Hi {user_first_name}</p>\n"

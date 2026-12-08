@@ -17,6 +17,7 @@
  * @author MoreConvert
  * @package Smart Wishlist For More Convert
  * @since 1.4.4
+ * @version 2.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -80,7 +81,7 @@ function wlfmc_pwgc_add_to_cart_text( $add_to_cart_text, $product, $passed_valid
 		return __( 'Select amount', 'wc-wlfmc-wishlist' );
 	}
 
-	if ( ! $passed_validation && defined( PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ) && isset( $meta[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ] ) ) {
+	if ( ! $passed_validation && defined( 'PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY' ) && isset( $meta[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ] ) ) {
 		return __( 'Select amount', 'wc-wlfmc-wishlist' );
 	}
 	return $add_to_cart_text;

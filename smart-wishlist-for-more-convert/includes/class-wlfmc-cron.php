@@ -4,7 +4,7 @@
  *
  * @author MoreConvert
  * @package Smart Wishlist For More Convert
- * @version 1.0.0
+ * @version 2.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -56,6 +56,11 @@ if ( ! class_exists( 'WLFMC_Cron' ) ) {
 						array(
 							'schedule' => 'hourly',
 							'callback' => array( $this, 'delete_expired_coupons' ),
+						),
+					'wlfmc_delete_old_offers' =>
+						array(
+							'schedule' => 'daily',
+							'callback' => array( $this, 'delete_old_offers' ),
 						),
 				);
 			}
@@ -140,6 +145,51 @@ if ( ! class_exists( 'WLFMC_Cron' ) ) {
 			}
 		}
 
+		/**
+		 * Delete old email offers based on the retention period.
+		 *
+		 * Disabled by default. Enable by returning a positive number of days
+		 * from the "wlfmc_offer_retention_days" filter, e.g.:
+		 *
+		 *     add_filter( 'wlfmc_offer_retention_days', function () { return 365; } );
+		 *
+		 * Only finished offers are removed. Pending emails ("sending"/"not-send")
+		 * are never deleted, so the active queue and automation integrity are
+		 * preserved. Rows are deleted in small batches to avoid long table locks;
+		 * any remaining rows are removed on the next daily run.
+		 *
+		 * @since 2.0.6
+		 * @return int Number of deleted offers.
+		 */
+		public function delete_old_offers() {
+			global $wpdb;
+			$retention = absint( apply_filters( 'wlfmc_offer_retention_days', 0 ) );
+
+			if ( $retention <= 0 ) {
+				return 0;
+			}
+
+			$deleted = 0;
+			$batches = 0;
+
+			try {
+				do {
+					$rows = (int) $wpdb->query( // phpcs:ignore WordPress.DB
+						$wpdb->prepare(
+							"DELETE FROM $wpdb->wlfmc_wishlist_offers WHERE status NOT IN ('sending','not-send') AND datesend < DATE_SUB( UTC_TIMESTAMP(), INTERVAL %d DAY ) LIMIT 1000",
+							$retention
+						)
+					);
+
+					$deleted += $rows;
+					++$batches;
+				} while ( 1000 === $rows && $batches < 100 );
+			} catch ( Exception $e ) {
+				wlfmc_log( 'delete old offers error', $e->getMessage() );
+			}
+
+			return $deleted;
+		}
 
 		/**
 		 * Returns single instance of the class

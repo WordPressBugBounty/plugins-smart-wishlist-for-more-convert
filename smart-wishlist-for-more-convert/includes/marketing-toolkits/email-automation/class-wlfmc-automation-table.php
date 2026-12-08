@@ -4,7 +4,7 @@
  *
  * @author MoreConvert
  * @package Smart Wishlist For More Convert
- * @version 2.0.0
+ * @version 2.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -328,10 +328,11 @@ if ( ! class_exists( 'WLFMC_Automation_Table' ) ) {
 		 *
 		 * @param int $id recipient id.
 		 *
+		 * @version 2.0.6
 		 * @return void
 		 */
 		public function delete_recipients( $id ) {
-			$automation = new WLFMC_Automation( $id );
+			$automation = new WLFMC_Automation( $id, false );
 
 			if ( ! apply_filters( 'wlfmc_can_delete_recipients', true ) ) {
 				wp_safe_redirect(

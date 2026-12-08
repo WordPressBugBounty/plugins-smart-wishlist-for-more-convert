@@ -5,7 +5,7 @@
  * @author MoreConvert
  * @package Smart Wishlist For More Convert
  * @since 1.3.3
- * @version 1.9.6
+ * @version 2.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -50,10 +50,13 @@ if ( ! class_exists( 'WLFMC_Automation' ) ) {
 		 * Constructor
 		 *
 		 * @param int|WLFMC_Automation $automation Automation.
+		 * @param bool                         $with_stats Whether to load historical statistics.
+		 *                                                 Pass false for runtime/cron contexts.
 		 *
+		 * @version 2.0.6
 		 * @return void
 		 */
-		public function __construct( $automation = 0 ) {
+		public function __construct( $automation = 0, bool $with_stats = true ) {
 
 			if ( is_numeric( $automation ) && $automation > 0 ) {
 				$this->set_id( $automation );
@@ -62,35 +65,51 @@ if ( ! class_exists( 'WLFMC_Automation' ) ) {
 			}
 
 			if ( $this->get_id() > 0 ) {
-				$this->load();
+				$this->load( $with_stats );
 			}
 		}
 
 		/**
 		 * Load automation data from Db.
 		 *
+		 * @param bool $with_stats Whether to calculate historical statistics.
+		 *                         When false, only the automation row is loaded and
+		 *                         statistic fields keep their default (zero) values.
+		 *
+		 * @version 2.0.6
 		 * @return false|void
 		 */
-		protected function load() {
+		protected function load( bool $with_stats = true ) {
 			global $wpdb;
-			$automation = $wpdb->get_row( //phpcs:ignore WordPress.DB
-				$wpdb->prepare(
-					"SELECT automation.* ,
-       			sum(IF(items.status IN ('sent', 'opened','clicked' ,'coupon-used'), 1, 0)) sent,
-	        	sum(IF(items.status IN ('sending' , 'not-send'), 1, 0)) send_queue,
-	            sum(IF(items.status IN ('opened','clicked' ,'coupon-used'), 1, 0)) opened,
-	            sum(IF(items.status IN ('clicked' ,'coupon-used'), 1, 0)) clicked,
-       			sum(IF(items.status = 'coupon-used', 1, 0)) coupon_used,
-           		(sum(IF(items.status IN ('opened','clicked' ,'coupon-used'), 1, 0)) / sum(IF(items.status IN ('sent', 'opened','clicked' ,'coupon-used'), 1, 0)) * 100 ) AS open_rate,
-            	(sum(IF(items.status IN ('clicked' ,'coupon-used'), 1, 0)) / sum(IF(items.status IN ('sent', 'opened','clicked' ,'coupon-used'), 1, 0)) * 100 ) AS click_rate,
-	            sum(IF(items.net > 0, items.net, 0)) net_total,
-       			COUNT(DISTINCT(items.customer_id)) as recipients_total
-	            FROM $wpdb->wlfmc_wishlist_automations as automation
-	            LEFT JOIN $wpdb->wlfmc_wishlist_offers as items ON automation.ID = items.automation_id WHERE automation.is_pro = 0 AND  automation.ID=%d  GROUP BY automation.ID",
-					$this->get_id()
-				),
-				ARRAY_A
-			);// phpcs:ignore WordPress.DB
+			if ( $with_stats ) {
+				$automation = $wpdb->get_row( //phpcs:ignore WordPress.DB
+					$wpdb->prepare(
+						"SELECT automation.* ,
+				                sum(IF(items.status IN ('sent', 'opened','clicked' ,'coupon-used'), 1, 0)) sent,
+					            sum(IF(items.status IN ('sending' , 'not-send'), 1, 0)) send_queue,
+					            sum(IF(items.status IN ('opened','clicked' ,'coupon-used'), 1, 0)) opened,
+					            sum(IF(items.status IN ('clicked' ,'coupon-used'), 1, 0)) clicked,
+				                sum(IF(items.status = 'coupon-used', 1, 0)) coupon_used,
+				                (sum(IF(items.status IN ('opened','clicked' ,'coupon-used'), 1, 0)) / sum(IF(items.status IN ('sent', 'opened','clicked' ,'coupon-used'), 1, 0)) * 100 ) AS open_rate,
+				                (sum(IF(items.status IN ('clicked' ,'coupon-used'), 1, 0)) / sum(IF(items.status IN ('sent', 'opened','clicked' ,'coupon-used'), 1, 0)) * 100 ) AS click_rate,
+					            sum(IF(items.net > 0, items.net, 0)) net_total,
+				                COUNT(DISTINCT(items.customer_id)) as recipients_total
+					            FROM $wpdb->wlfmc_wishlist_automations as automation
+					            LEFT JOIN $wpdb->wlfmc_wishlist_offers as items ON automation.ID = items.automation_id WHERE automation.is_pro = 0 AND  automation.ID=%d  GROUP BY automation.ID",
+						$this->get_id()
+					),
+					ARRAY_A
+				);// phpcs:ignore WordPress.DB
+			} else {
+				// Runtime mode: load the automation row only, without historical aggregates.
+				$automation = $wpdb->get_row( //phpcs:ignore WordPress.DB
+					$wpdb->prepare(
+						"SELECT * FROM $wpdb->wlfmc_wishlist_automations WHERE ID = %d AND is_pro = 0",
+						$this->get_id()
+					),
+					ARRAY_A
+				);
+			}
 
 			if ( is_null( $automation ) ) {
 				$this->set_id( 0 );
@@ -118,15 +137,15 @@ if ( ! class_exists( 'WLFMC_Automation' ) ) {
 				'id'               => $automation['ID'],
 				'is_active'        => $automation['is_active'],
 				'automation_name'  => $automation['automation_name'],
-				'sent'             => $automation['sent'],
-				'send_queue'       => $automation['send_queue'],
-				'opened'           => $automation['opened'],
-				'clicked'          => $automation['clicked'],
-				'coupon_used'      => $automation['coupon_used'],
-				'click_rate'       => floatval( $automation['click_rate'] ),
-				'open_rate'        => floatval( $automation['open_rate'] ),
-				'recipients_total' => $automation['recipients_total'],
-				'net_total'        => $automation['net_total'],
+				'sent'             => $with_stats ? $automation['sent'] : 0,
+				'send_queue'       => $with_stats ? $automation['send_queue'] : 0,
+				'opened'           => $with_stats ? $automation['opened'] : 0,
+				'clicked'          => $with_stats ? $automation['clicked'] : 0,
+				'coupon_used'      => $with_stats ? $automation['coupon_used'] : 0,
+				'click_rate'       => $with_stats ? floatval( $automation['click_rate'] ) : 0,
+				'open_rate'        => $with_stats ? floatval( $automation['open_rate'] ) : 0,
+				'recipients_total' => $with_stats ? $automation['recipients_total'] : 0,
+				'net_total'        => $with_stats ? $automation['net_total'] : 0,
 				'options'          => $options,
 				'created_at'       => $automation['created_at'],
 			);
@@ -490,6 +509,34 @@ if ( ! class_exists( 'WLFMC_Automation' ) ) {
 			return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(ID) as count FROM $wpdb->wlfmc_wishlist_offers WHERE automation_id=%d AND  email_key=%d AND status in ('sending' , 'not-send')", $this->get_id(), $email_key ) );//phpcs:ignore WordPress.DB
 		}
 
+		/**
+		 * Check whether the automation has at least one due email in the queue.
+		 *
+		 * Lightweight existence check (SELECT 1 ... LIMIT 1) used by the email
+		 * worker before instantiating the automation object, because loading
+		 * the full object calculates historical statistics over all offers.
+		 * The WHERE clause intentionally mirrors get_email_queue().
+		 *
+		 * @since 2.0.6
+		 *
+		 * @param int $automation_id Automation ID.
+		 *
+		 * @return bool True if at least one email is due, false otherwise.
+		 */
+		public static function has_due_emails( int $automation_id ): bool {
+			global $wpdb;
+
+			if ( $automation_id <= 0 ) {
+				return false;
+			}
+
+			return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB
+				$wpdb->prepare(
+					"SELECT 1 FROM $wpdb->wlfmc_wishlist_offers WHERE automation_id = %d AND status IN ('sending','not-send') AND `datesend` < UTC_TIMESTAMP() LIMIT 1",
+					$automation_id
+				)
+			);
+		}
 
 		/**
 		 * Get email queues

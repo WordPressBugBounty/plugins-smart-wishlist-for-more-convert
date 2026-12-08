@@ -3,8 +3,8 @@
 Contributors: MoreConvert
 Tags: wishlist, woocommerce wishlist, woocommerce Waitlist, out of stock, back-in-stock
 Requires at least: 5.8
-Tested up to: 7.1
-Stable tag: 2.0.5
+Tested up to: 7.2
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -303,6 +303,19 @@ For support and discussions, visit the [Plugin Forum](https://wordpress.org/supp
 
 
 == Changelog ==
+
+= 2.0.6 =
+
+* Tested: WP 7.2
+* Performance: Email workers no longer calculate historical automation statistics when no emails are due.
+* Performance: Added a runtime loading mode that skips historical aggregates during email processing.
+* Performance: Added a composite database index to speed up due-email queue selection on large sites.
+* Fixed: Limited JSON file upload permissions to users with the `manage_options` capability to enhance security and prevent unauthorized settings imports.
+* Fixed: Email logs were not recorded when emails were sent by WP-Cron.
+* Added: Added the "wlfmc_offer_retention_days" filter to enable age-based cleanup of finished automation offers via a daily cron job. Disabled by default; pending emails are never deleted.
+* Fixed: Resolved an issue where empty <p> and stray <br> tags were injected into the "Add to Wishlist", "Add to Multi-list", and "Add to Waitlist" Gutenberg block output on the frontend in WordPress 7.2.
+* Fixed: fixed campaign emails showing wishlist product names and wishlist links in the default site language instead of the customer's language when WPML or Polylang is active.
+* Fixed: fixed Fatal error "Undefined constant PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY" on wishlist page when out-of-stock products use PW WooCommerce Gift Cards integration.
 
 = 2.0.5 =
 

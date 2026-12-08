@@ -269,8 +269,10 @@ if ( ! class_exists( 'MCT_Ajax_Handler' ) ) {
 		 * @return array
 		 */
 		public static function add_json_mimetype( $mimes ) {
-			// Add support for JSON files.
-			$mimes['json'] = 'application/json';
+			// Settings import is admin-only; do not widen upload types for other roles.
+			if ( current_user_can( 'manage_options' ) ) {
+				$mimes['json'] = 'application/json';
+			}
 
 			return $mimes;
 		}

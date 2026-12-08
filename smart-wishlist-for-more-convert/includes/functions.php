@@ -1499,6 +1499,52 @@ if ( ! function_exists( 'wlfmc_remove_empty_html_tags' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wlfmc_normalize_html_whitespace' ) ) {
+	/**
+	 * Normalize formatting whitespace in rendered template HTML.
+	 *
+	 * Dynamic Gutenberg blocks render during do_blocks() (the_content priority 9),
+	 * so their payload passes through wpautop() (priority 10). Since WP 7.2 the
+	 * paragraph handling turns template indentation and developer marker comments
+	 * into empty <p> and stray <br> tags. Removing comments, stripping newline-based
+	 * whitespace between tags and flattening any remaining line breaks removes every
+	 * trigger wpautop relies on, while keeping the markup and inline text spacing intact.
+	 *
+	 * @since 2.0.5
+	 *
+	 * @param string $html Rendered template HTML.
+	 *
+	 * @return string Single-line HTML, safe against the_content auto-paragraphing.
+	 */
+	function wlfmc_normalize_html_whitespace( $html ) {
+		if ( ! is_string( $html ) || '' === $html ) {
+			return '';
+		}
+
+		// Remove developer marker comments, but keep IE conditional comments.
+		// wpautop wraps a lone comment in <p>, then strips the comment itself,
+		// leaving an empty <p></p> behind in the rendered block output.
+		$compacted = preg_replace( '/<!--(?!\[if\b).*?-->/s', '', $html );
+		if ( null === $compacted ) {
+			return $html;
+		}
+
+		// Drop indentation (whitespace containing a line break) between tags.
+		$compacted = preg_replace( '/>\s*[\r\n]+\s*</', '><', $compacted );
+		if ( null === $compacted ) {
+			return $html;
+		}
+
+		// Flatten any remaining line breaks (text nodes, attributes) to a space.
+		$compacted = preg_replace( '/\s*[\r\n]+\s*/', ' ', $compacted );
+		if ( null === $compacted ) {
+			return $html;
+		}
+
+		return trim( $compacted );
+	}
+}
+
 if ( ! function_exists( 'wlfmc_reserved_slugs' ) ) {
 	/**
 	 * Reserved wishlist slugs

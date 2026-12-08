@@ -225,9 +225,9 @@ $has_item_icon_html = $has_item_is_svg
 		data-fragment-ref="wishlist_counter"
 		data-id="<?php echo esc_attr( $unique_id ); ?>"
 		data-counter-type="<?php echo esc_attr( $counter_type ); ?>"
-        data-empty-icon="<?php echo htmlspecialchars( $empty_icon_html, ENT_QUOTES, 'UTF-8', true ); ?>"
-        data-has-items-icon="<?php echo htmlspecialchars( $has_item_icon_html, ENT_QUOTES, 'UTF-8', true ); ?>"
-        data-wishlist-url="<?php echo esc_url( $wishlist_url ); ?>"
+		data-empty-icon="<?php echo htmlspecialchars( $empty_icon_html, ENT_QUOTES, 'UTF-8', true ); ?>"
+		data-has-items-icon="<?php echo htmlspecialchars( $has_item_icon_html, ENT_QUOTES, 'UTF-8', true ); ?>"
+		data-wishlist-url="<?php echo esc_url( $wishlist_url ); ?>"
 		data-wishlist-token="<?php echo esc_attr( $wishlist_token ); ?>"
 		data-wishlist-id="<?php echo esc_attr( $wishlist_id ); ?>"
 		data-hide-zero="<?php echo $hide_zero_products_number ? '1' : '0'; ?>"
@@ -342,42 +342,42 @@ $has_item_icon_html = $has_item_is_svg
 // widget output. Moving them to the footer bypasses this entirely.
 ob_start();
 ?>
-    <!-- Counter Item Template -->
-    <script type="text/html" id="tmpl-wlfmc-mini-<?php echo esc_attr( $counter_type ); ?>-item-<?php echo esc_attr( $unique_id ); ?>">
-        <div id="wlfmc-row-{{ data.product_id }}"
-             data-item-id="{{ data.item_id }}"
-             data-row-id="{{ data.product_id }}"
-             data-wishlist-id="{{ data.wishlist_id }}"
-             data-wishlist-token="{{ data.wishlist_token }}"
-             class="d-flex gap-10 wlfmc-counter-item<# if ( data.pending ) { #> wlfmc-pending<# } #>">
-            <a class="product-thumbnail" href="{{ data.url || '#' }}">
-                {{{ data.image }}}
-            </a>
-            <div class="max-100">
-                <a class="product-name" href="{{ data.url || '#' }}">
-                    {{ data.name }}
-                </a>
-                <div class="product-price price d-flex space-between">
-                    <span>{{{ data.price }}}</span>
-                    <a href="{{ data.remove_url || '#' }}"
-                       aria-label="<?php echo esc_attr_x( 'Remove from wishlist', 'aria-label text', 'wc-wlfmc-wishlist' ); ?>"
-                       class="remove_from_wishlist wlfmc-remove-from-list"
-                       data-nonce="{{ data.remove_nonce }}"
-                       title="<?php echo esc_attr( apply_filters( 'wlfmc_remove_product_wishlist_message_title', __( 'Remove this product', 'wc-wlfmc-wishlist' ) ) ); ?>"
-                       data-e-disable-page-transition>
-                        <i class="wlfmc-icon-close"></i>
-                    </a>
-                </div>
-                <# if ( data.list_name ) { #>
-                <div class="wlfmc-badge">{{ data.list_name }}</div>
-                <# } #>
-            </div>
-        </div>
-    </script>
+	<!-- Counter Item Template -->
+	<script type="text/html" id="tmpl-wlfmc-mini-<?php echo esc_attr( $counter_type ); ?>-item-<?php echo esc_attr( $unique_id ); ?>">
+		<div id="wlfmc-row-{{ data.product_id }}"
+			data-item-id="{{ data.item_id }}"
+			data-row-id="{{ data.product_id }}"
+			data-wishlist-id="{{ data.wishlist_id }}"
+			data-wishlist-token="{{ data.wishlist_token }}"
+			class="d-flex gap-10 wlfmc-counter-item<# if ( data.pending ) { #> wlfmc-pending<# } #>">
+			<a class="product-thumbnail" href="{{ data.url || '#' }}">
+				{{{ data.image }}}
+			</a>
+			<div class="max-100">
+				<a class="product-name" href="{{ data.url || '#' }}">
+					{{ data.name }}
+				</a>
+				<div class="product-price price d-flex space-between">
+					<span>{{{ data.price }}}</span>
+					<a href="{{ data.remove_url || '#' }}"
+						aria-label="<?php echo esc_attr_x( 'Remove from wishlist', 'aria-label text', 'wc-wlfmc-wishlist' ); ?>"
+						class="remove_from_wishlist wlfmc-remove-from-list"
+						data-nonce="{{ data.remove_nonce }}"
+						title="<?php echo esc_attr( apply_filters( 'wlfmc_remove_product_wishlist_message_title', __( 'Remove this product', 'wc-wlfmc-wishlist' ) ) ); ?>"
+						data-e-disable-page-transition>
+						<i class="wlfmc-icon-close"></i>
+					</a>
+				</div>
+				<# if ( data.list_name ) { #>
+				<div class="wlfmc-badge">{{ data.list_name }}</div>
+				<# } #>
+			</div>
+		</div>
+	</script>
 
-    <!-- Counter Empty State Template -->
-    <script type="text/html" id="tmpl-wlfmc-mini-<?php echo esc_attr( $counter_type ); ?>-empty-<?php echo esc_attr( $unique_id ); ?>">
-        <div class="wlfmc-wishlist-empty<?php echo 'waitlist' === $counter_type ? ' wlfmc-' . esc_attr( $counter_type ) . '-empty' : ''; ?>">
+	<!-- Counter Empty State Template -->
+	<script type="text/html" id="tmpl-wlfmc-mini-<?php echo esc_attr( $counter_type ); ?>-empty-<?php echo esc_attr( $unique_id ); ?>">
+		<div class="wlfmc-wishlist-empty<?php echo 'waitlist' === $counter_type ? ' wlfmc-' . esc_attr( $counter_type ) . '-empty' : ''; ?>">
 			<?php
 			// Use appropriate empty message filter based on counter type.
 			$empty_filter = 'waitlist' === $counter_type
@@ -385,12 +385,16 @@ ob_start();
 				: 'wlfmc_no_product_in_counter_wishlist_message';
 			echo wp_kses_post( apply_filters( $empty_filter, $empty_wishlist_content, null ) );
 			?>
-        </div>
-    </script>
+		</div>
+	</script>
 <?php
 $wlfmc_counter_templates = ob_get_clean();
 
-add_action( 'wp_footer', static function () use ( $wlfmc_counter_templates ) {
-	echo $wlfmc_counter_templates; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-}, 25 );
+add_action(
+	'wp_footer',
+	static function () use ( $wlfmc_counter_templates ) {
+		echo $wlfmc_counter_templates; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	},
+	25
+);
 

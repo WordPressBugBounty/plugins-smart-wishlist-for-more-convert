@@ -4,7 +4,7 @@
  *
  * @author MoreConvert
  * @package Smart Wishlist For More Convert
- * @version 1.9.6
+ * @version 2.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -104,6 +104,8 @@ if ( ! class_exists( 'WLFMC_Automation_Ajax_Handler' ) ) {
 
 		/**
 		 * Send offer email for testing
+		 *
+		 * @version 2.0.6
 		 */
 		public static function test_callback() {
 			check_ajax_referer( 'ajax-nonce', 'key' );
@@ -124,7 +126,7 @@ if ( ! class_exists( 'WLFMC_Automation_Ajax_Handler' ) ) {
 				exit;
 			}
 
-			$automation = new WLFMC_Automation( $automation_id );
+			$automation = new WLFMC_Automation( $automation_id, false );
 
 			$options = $automation->get_options();
 
@@ -540,6 +542,7 @@ if ( ! class_exists( 'WLFMC_Automation_Ajax_Handler' ) ) {
 		/**
 		 * Save automation as draft
 		 *
+		 * @version 2.0.6
 		 * @return void
 		 */
 		public static function save_automation() {
@@ -594,7 +597,7 @@ if ( ! class_exists( 'WLFMC_Automation_Ajax_Handler' ) ) {
 
 				$automation_id = isset( $options['automation_id'] ) ? absint( $options['automation_id'] ) : 0;
 				unset( $options['automation_id'] );
-				$automation = new WLFMC_Automation( $automation_id );
+				$automation = new WLFMC_Automation( $automation_id, false );
 
 				if ( 0 < $automation->get_id() ) {
 					// update.
@@ -615,6 +618,7 @@ if ( ! class_exists( 'WLFMC_Automation_Ajax_Handler' ) ) {
 		/**
 		 * Preview Email
 		 *
+		 * @version 2.0.6
 		 * @return void
 		 * @throws Exception Exception.
 		 */
@@ -629,7 +633,7 @@ if ( ! class_exists( 'WLFMC_Automation_Ajax_Handler' ) ) {
 			$offer_id = absint( wp_unslash( $_REQUEST['wlfmc_preview_offer_id'] ) );
 			if ( $offer_id ) {
 				$email_row  = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->wlfmc_wishlist_offers WHERE ID=%d ", $offer_id ) ); // phpcs:ignore WordPress.DB
-				$automation = new WLFMC_Automation( $email_row->automation_id );
+				$automation = new WLFMC_Automation( $email_row->automation_id, false );
 				$user       = WLFMC_Wishlist_Factory::get_customer_data( intval( $email_row->customer_id ) );
 				if ( ! $user || ! 0 < $automation->get_id() ) {
 					return;

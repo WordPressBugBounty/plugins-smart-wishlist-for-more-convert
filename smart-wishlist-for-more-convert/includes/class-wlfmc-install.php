@@ -4,7 +4,7 @@
  *
  * @author MoreConvert
  * @package Smart Wishlist For More Convert
- * @version 2.0.4
+ * @version 2.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -355,7 +355,8 @@ if ( ! class_exists( 'WLFMC_Install' ) ) {
 							datesend timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 							datesent timestamp,
 							status varchar( 200 ) NOT NULL DEFAULT 'sending' comment 'sending ,not-send , sent ,  opened ,  clicked, coupon-used,unsubscribed',
-							PRIMARY KEY  ( ID )
+							PRIMARY KEY  ( ID ),
+							KEY automation_status_datesend ( automation_id, status(50), datesend )
 						) DEFAULT CHARSET=utf8mb4 AUTO_INCREMENT=1 ;";
 
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -400,7 +401,7 @@ if ( ! class_exists( 'WLFMC_Install' ) ) {
 		 * @param string $current_db_version Version from which we're updating.
 		 *
 		 * @since 1.0.1
-		 * @version 2.0.0
+		 * @version 2.0.6
 		 */
 		public function update( string $current_version, string $current_db_version ) {
 
@@ -561,6 +562,10 @@ if ( ! class_exists( 'WLFMC_Install' ) ) {
 
 			if ( ! empty( $current_version ) && version_compare( $current_version, '2.0.0', '<' ) ) {
 				$this->update_2_0_0();
+			}
+
+			if ( version_compare( $current_db_version, '1.3.5', '<' ) ) {
+				$this->update_2_0_6();
 			}
 
 			$this->register_current_version();
@@ -1670,6 +1675,25 @@ if ( ! class_exists( 'WLFMC_Install' ) ) {
 			 */
 			if ( function_exists( 'wlfmc_is_true' ) && ! wlfmc_is_true( $options->get_option( 'use_modern_architecture', '0' ) ) ) {
 				update_option( 'wlfmc_modern_architecture_notice_status', 'pending' );
+			}
+		}
+
+		/**
+		 * Update to 2.0.6
+		 *
+		 * Adds a composite index used by the due-email queue queries.
+		 *
+		 * @since 2.0.6
+		 */
+		private function update_2_0_6() {
+			global $wpdb;
+
+			if ( $wpdb->get_var( "SHOW TABLES LIKE '$wpdb->wlfmc_wishlist_offers';" ) ) { // phpcs:ignore WordPress.DB
+				$index_exists = $wpdb->get_var( "SHOW INDEX FROM `$wpdb->wlfmc_wishlist_offers` WHERE Key_name = 'automation_status_datesend'" ); // phpcs:ignore WordPress.DB
+
+				if ( ! $index_exists ) {
+					$wpdb->query( "ALTER TABLE $wpdb->wlfmc_wishlist_offers ADD KEY automation_status_datesend (automation_id, status(50), datesend)" ); // phpcs:ignore WordPress.DB
+				}
 			}
 		}
 

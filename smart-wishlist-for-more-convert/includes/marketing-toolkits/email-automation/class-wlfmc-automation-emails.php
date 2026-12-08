@@ -4,7 +4,7 @@
  *
  * @author MoreConvert
  * @package Smart Wishlist For More Convert
- * @version 2.04
+ * @version 2.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -167,6 +167,8 @@ if ( ! class_exists( 'WLFMC_Automation_Emails' ) ) {
 
 		/**
 		 * Send offer emails.
+		 *
+		 * @version 2.0.6
 		 */
 		public function send_emails() {
 			global $wpdb;
@@ -175,8 +177,11 @@ if ( ! class_exists( 'WLFMC_Automation_Emails' ) ) {
 				if ( ! $automation_id ) {
 					return;
 				}
-
-				$automation      = new WLFMC_Automation( $automation_id );
+				// Performance: skip loading the automation object (which calculates historical statistics) when no email is due.
+				if ( ! WLFMC_Automation::has_due_emails( $automation_id ) ) {
+					return;
+				}
+				$automation      = new WLFMC_Automation( $automation_id, false );
 				$wlfmc_options   = new MCT_Options( 'wlfmc_options' );
 				$execution_limit = apply_filters( 'wlfmc_automation_email_execution_limit', $wlfmc_options->get_option( 'email_per_hours', '20' ) );
 				$options         = $automation->get_options();
@@ -293,7 +298,7 @@ if ( ! class_exists( 'WLFMC_Automation_Emails' ) ) {
 				return;
 			}
 
-			$automation       = new WLFMC_Automation( $automation_id );
+			$automation       = new WLFMC_Automation( $automation_id, false );
 			$options          = $automation->get_options();
 			$min_total        = round( (float) $options['minimum-wishlist-total'], 3 );
 			$min_count        = (int) $options['minimum-wishlist-count'];
